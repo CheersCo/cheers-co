@@ -20,7 +20,7 @@ Version 0.1.0 is a preview. The installer and application have yet to be tested 
 
 ## Install and launch
 
-1. Sign in with a GitHub account that has access to this repository. Under [release assets](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0), download only **CheersCo-Setup.exe**. The automatic source archives contain documentation.
+1. No GitHub account is required. Under [release assets](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0), download only **CheersCo-Setup.exe**. The automatic source archives contain documentation.
 2. To verify the download, run `Get-FileHash .\CheersCo-Setup.exe -Algorithm SHA256` in PowerShell from the download folder. Compare the hash below, ignoring case. If it differs, stop and download the file again from the release.
 3. Open the installer, check the destination and choose **OK**. Setup installs for your Windows account.
 4. Choose **Yes** to launch. Later, search for **Cheers.Co** in Start. If the shortcut is missing, press **Win + R** and enter `%LOCALAPPDATA%\Programs\CheersCo\CheersCo.exe`.

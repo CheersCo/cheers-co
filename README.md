@@ -25,7 +25,7 @@ Angka RAM dan ruang kosong adalah rekomendasi awal. Gambar di panduan ini berasa
 
 ## Instalasi Windows
 
-1. Masuk ke GitHub dengan akun yang punya akses ke repositori ini. Buka [rilis 0.1.0](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0).
+1. Buka [rilis 0.1.0](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0). Kamu bisa mengunduh installer tanpa akun GitHub.
 2. Di bagian **Assets**, unduh **CheersCo-Setup.exe** saja. Arsip **Source code** otomatis dari GitHub tidak berisi aplikasi.
 3. Buka installer. Periksa lokasi pemasangan, lalu pilih **OK**. Installer memasang aplikasi untuk akun Windows yang sedang digunakan.
 4. Saat muncul **Installed. Open Cheers.Co now?**, pilih **Yes**. Untuk membuka lagi, cari **Cheers.Co** di menu Start.
@@ -78,7 +78,7 @@ Tekan **Ctrl + P** untuk mencoba ping atau traceroute. Buka **Simulation** denga
 
 | Kendala | Langkah berikutnya |
 | --- | --- |
-| Tautan unduhan menampilkan 404 | Pastikan akun GitHub yang aktif punya akses ke repo privat ini. |
+| Tautan unduhan menampilkan 404 | Buka [daftar rilis](https://github.com/CheersCo/cheers-co/releases) dan pilih installer di bagian **Assets**. |
 | Installer menampilkan *already exists* | Ikuti langkah pemasangan ulang di bawah. Installer tidak menimpa folder yang sudah ada. |
 | *Could not complete setup* | Periksa ruang kosong dan akses tulis ke `%LOCALAPPDATA%\Programs`. Jika folder aplikasi sudah terbentuk, cek dulu apakah aplikasi bisa dibuka. |
 | Pintasan Start tidak muncul | Tekan **Win + R**, masukkan `%LOCALAPPDATA%\Programs\CheersCo\CheersCo.exe`, lalu tekan **Enter**. |
