@@ -1,10 +1,15 @@
 # Cheers.Co
 
-**Simulator jaringan desktop untuk Windows x64** · Pratinjau 0.1.0 · [English guide](ENGLISH.md)
+**Simulator jaringan desktop untuk Arch Linux dan Windows** · Pratinjau 0.1.0 · [English guide](ENGLISH.md)
 
 Bangun jaringan virtual, putuskan satu kabel, lalu lihat di mana paket berhenti. Cheers.Co menyediakan 11 latihan yang bisa dikerjakan tanpa internet. Perangkat dan lalu lintas lab berjalan di simulasi sehingga kamu bisa bereksperimen tanpa mengubah jaringan komputer.
 
-**[Unduh CheersCo-Setup.exe · 45 MB](https://github.com/CheersCo/cheers-co/releases/download/v0.1.0/CheersCo-Setup.exe)** &nbsp; · &nbsp; [Cara pasang](#instalasi-windows) &nbsp; · &nbsp; [Latihan pertama](#latihan-pertama) &nbsp; · &nbsp; [Catatan rilis](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0)
+| Platform | Unduhan | Panduan |
+| --- | --- | --- |
+| Arch Linux x86_64 | [**cheers-co-0.1.0-1-x86_64.pkg.tar.zst** · 1,07 MB](https://github.com/CheersCo/cheers-co/releases/download/v0.1.0/cheers-co-0.1.0-1-x86_64.pkg.tar.zst) | [Pasang lewat pacman](#instalasi-arch-linux) |
+| Windows x64 | [**CheersCo-Setup.exe** · 45 MB](https://github.com/CheersCo/cheers-co/releases/download/v0.1.0/CheersCo-Setup.exe) | [Pasang lewat installer](#instalasi-windows) |
+
+[Latihan pertama](#latihan-pertama) · [Catatan rilis](https://github.com/CheersCo/cheers-co/releases/tag/v0.1.0) · [Laporkan masalah](https://github.com/CheersCo/cheers-co/issues/new/choose)
 
 > [!IMPORTANT]
 > Versi pratinjau ini belum diuji langsung di Windows. Simpan salinan proyek penting sebelum mencoba versi baru.
@@ -15,13 +20,75 @@ Bangun jaringan virtual, putuskan satu kabel, lalu lihat di mana paket berhenti.
 
 | Komponen | Panduan untuk versi 0.1.0 |
 | --- | --- |
-| Sistem operasi | Target Windows 10 atau 11, prosesor x64 Intel atau AMD. Belum ada paket x86 32-bit atau ARM64. |
+| Sistem operasi | Arch Linux x86_64 dengan desktop grafis, atau Windows 10/11 x64. |
 | Memori | RAM 4 GB sebagai titik awal untuk mencoba lab kecil. Batas minimum belum diukur. |
-| Penyimpanan | Siapkan 250 MB ruang kosong untuk unduhan dan pemasangan. Aplikasi terpasang sekitar 111 MB. Sediakan ruang tambahan untuk proyek. |
+| Penyimpanan | Linux membutuhkan sekitar 3,1 MB untuk aplikasi, di luar dependensi Qt. Di Windows, siapkan 250 MB ruang kosong untuk unduhan dan pemasangan. Aplikasi terpasang sekitar 111 MB. Sediakan ruang tambahan untuk proyek. |
 | Layar | Disarankan 1366 × 768 atau lebih tinggi. Ukuran minimum jendela 820 × 540. |
-| Internet | Diperlukan untuk mengunduh dari GitHub. Installer menyertakan runtime Qt dan pustaka pendukung. Latihan berjalan offline. |
+| Internet | Installer Windows menyertakan runtime. Di Arch, pacman mengunduh dependensi yang belum terpasang. Latihan berjalan offline. |
 
 Angka RAM dan ruang kosong adalah rekomendasi awal. Gambar di panduan ini berasal dari aplikasi desktop yang dijalankan di Linux.
+
+## Instalasi Arch Linux
+
+Gunakan paket ini pada **Arch Linux x86_64**. Cek arsitektur dengan `uname -m`. Paket ini dibuat untuk pacman. Ubuntu, Debian, Fedora dan ARM belum punya paket rilis.
+
+### 1. Unduh paket
+
+[Unduh cheers-co-0.1.0-1-x86_64.pkg.tar.zst](https://github.com/CheersCo/cheers-co/releases/download/v0.1.0/cheers-co-0.1.0-1-x86_64.pkg.tar.zst) lalu buka terminal di folder unduhan. Paket ini belum ditandatangani. Biarkan berkas dalam format `.pkg.tar.zst`. Kalau kamu menyimpannya di folder Downloads, jalankan
+
+```bash
+cd ~/Downloads
+```
+
+<details>
+<summary>Verifikasi unduhan Linux (opsional)</summary>
+
+Untuk mencocokkan isi berkas dengan rilis, jalankan
+
+```bash
+sha256sum cheers-co-0.1.0-1-x86_64.pkg.tar.zst
+```
+
+Hasil yang diharapkan adalah `c1e41097b0ad639be8f4925065eb6a6504886e0803bcd50370c07f1803a9896f`. Jika berbeda, hentikan pemasangan dan unduh ulang.
+
+</details>
+
+### 2. Pasang dengan pacman
+
+```bash
+sudo pacman -U ./cheers-co-0.1.0-1-x86_64.pkg.tar.zst
+```
+
+Periksa daftar paket dan total ukuran unduhan, lalu konfirmasi. Pacman akan memasang Qt 6.12 atau lebih baru (`qt6-base`, `qt6-declarative`, `qt6-svg`) jika diperlukan. Kamu tidak perlu memasang Rust atau mengompilasi aplikasi.
+
+### 3. Buka aplikasi
+
+Cari **Cheers.Co** di menu aplikasi atau jalankan perintah ini sebagai pengguna biasa dari sesi desktop.
+
+```bash
+cheers-co
+```
+
+Tekan **F4** dan pilih **Connect** untuk [mencoba lab pertama](#latihan-pertama). Jika pernah memasang versi lokal dengan perintah `cheers`, gunakan `/usr/bin/cheers-co` untuk membuka versi dari paket ini.
+
+### Jika ada kendala
+
+- **Dependensi Qt tidak ditemukan** — Periksa koneksi dan mirror Arch. Jika sistem tertinggal, lakukan pembaruan sistem penuh dengan `sudo pacman -Syu` saat siap, lalu ulangi langkah 2.
+- **Menu belum menampilkan aplikasi** — Jalankan `pacman -Q cheers-co` untuk memeriksa versi yang terpasang. Buka langsung dengan `/usr/bin/cheers-co`.
+- **Jendela kosong atau masalah grafis** — Coba `QT_QUICK_BACKEND=software cheers-co` dari terminal desktop.
+- **Uji simulasi tanpa GUI** — Jalankan `cheers-co --demo` untuk menguji koneksi dua LAN virtual.
+
+### Update dan uninstall di Arch
+
+Simpan proyek `.chr` dan tutup aplikasi. Untuk memperbarui, unduh paket baru dari [Releases](https://github.com/CheersCo/cheers-co/releases) dan ulangi `sudo pacman -U` dengan nama berkas baru. Paket lokal ini tidak diperbarui otomatis lewat repositori Arch.
+
+Untuk menghapus paket aplikasi, jalankan
+
+```bash
+sudo pacman -R cheers-co
+```
+
+Proyek yang kamu simpan di folder pribadi tetap ada.
 
 ## Instalasi Windows
 
@@ -74,7 +141,7 @@ Dalam latihan **Connect**, PC0 terputus dari jaringan. Tugasmu adalah menghubung
 
 Tekan **Ctrl + P** untuk mencoba ping atau traceroute. Buka **Simulation** dengan **F6** dan pilih event untuk melihat paket. **Replay** memutar rekaman lama. **Retry** mengirim ulang trafik dengan konfigurasi saat ini.
 
-## Bantuan
+## Bantuan Windows
 
 | Kendala | Langkah berikutnya |
 | --- | --- |
@@ -92,6 +159,6 @@ Tutup aplikasi dan cadangkan berkas `.chr` di luar folder instalasi. Buka **Win 
 
 Versi ini belum menyertakan uninstaller otomatis. Setelah mencadangkan proyek dan menutup aplikasi, hapus hanya folder `%LOCALAPPDATA%\Programs\CheersCo`. Buka **Win + R** → `shell:programs` dan hapus pintasan **Cheers.Co** jika ada.
 
-### Melaporkan masalah
+## Melaporkan masalah
 
-[Buat laporan di GitHub Issues](https://github.com/CheersCo/cheers-co/issues/new/choose) dengan versi Windows, langkah untuk mengulang masalah, serta pesan kesalahan. Samarkan informasi pribadi pada tangkapan layar.
+[Buat laporan di GitHub Issues](https://github.com/CheersCo/cheers-co/issues/new/choose) dengan versi Cheers.Co dan sistem operasi, langkah untuk mengulang masalah, serta pesan kesalahan. Samarkan informasi pribadi pada tangkapan layar.
