@@ -1,0 +1,31 @@
+name: Laporkan masalah / Report a bug
+description: Instalasi, aplikasi desktop, atau simulasi lab
+title: "[Bug] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Versi Cheers.Co dan Windows / App and Windows versions
+      placeholder: "0.1.0 Preview, Windows 11 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah untuk mengulang masalah / Steps to reproduce
+      description: Sertakan nama lab jika relevan. Include the lab name if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Hasil yang diharapkan / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Hasil aktual dan pesan kesalahan / Actual result and error message
+      description: Samarkan data pribadi dan kredensial. Remove personal details and credentials.
+    validations:
+      required: true
